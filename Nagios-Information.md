@@ -10,6 +10,8 @@ The step is
  - Set this curl command in  the cronjob to list the url in to the /mnt/url 
 
     `0 0 * * *  /usr/bin/curl -s -u wevery:wevery http://wevery.jp/wp/wp_manage/tools/wp_usersite_list.php | xmllint --html --xpath 2>/dev/null "//table//tr//*/ancestor::tr/td[5]/a/text()" - | sed -E 's/(http(s)?:\/\/)/\n\1/g' | grep -v 'http://wevery.jp/' | grep -v '^$' > /mnt/url`
+***
+
 
  - Also use crontab to schedule the script to insert host into the nagiosql database server at path /scripts/main-script.sh 
 
